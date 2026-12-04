@@ -1,0 +1,13 @@
+{
+  "name": "akhilesh-j-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio of Akhilesh J — static HTML/CSS/JS",
+  "scripts": {
+    "dev": "live-server --port=5500 --open=index.html",
+    "start": "live-server --port=5500 --open=index.html"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
