@@ -78,10 +78,12 @@ p { margin: 0 0 1em; }
   clip-path: inset(0 0 0 0);
 }
 .preloader.done { clip-path: inset(0 0 100% 0); }
-.preloader__inner { width: min(360px, 80vw); }
+/* box sizes itself to the full name, so nothing gets clipped */
+.preloader__inner { width: max-content; max-width: calc(100vw - 32px); }
 .preloader__name {
-  font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 6vw, 3rem);
-  letter-spacing: 0.04em; display: flex; overflow: hidden;
+  font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 7.5vw, 3.4rem);
+  letter-spacing: 0.04em; display: flex; white-space: nowrap;
+  overflow: hidden; padding-right: 0.06em; /* clips vertically for the rise animation */
 }
 .preloader__name span { display: inline-block; transform: translateY(110%); animation: rise 0.8s var(--ease) forwards; }
 .preloader__name span:nth-child(2) { animation-delay: 0.05s; }
