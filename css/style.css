@@ -80,7 +80,7 @@ p { margin: 0 0 1em; }
 .preloader.done { clip-path: inset(0 0 100% 0); }
 .preloader__inner { width: min(360px, 80vw); }
 .preloader__name {
-  font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 7vw, 3.4rem);
+  font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 6vw, 3rem);
   letter-spacing: 0.04em; display: flex; overflow: hidden;
 }
 .preloader__name span { display: inline-block; transform: translateY(110%); animation: rise 0.8s var(--ease) forwards; }
@@ -91,7 +91,9 @@ p { margin: 0 0 1em; }
 .preloader__name span:nth-child(6) { animation-delay: 0.25s; }
 .preloader__name span:nth-child(7) { animation-delay: 0.3s; }
 .preloader__name span:nth-child(8) { animation-delay: 0.35s; }
-.preloader__name .dot { color: var(--accent); animation-delay: 0.45s; }
+.preloader__name .gap { width: 0.35em; }
+.preloader__name span:nth-child(10) { animation-delay: 0.45s; color: var(--accent); }
+.preloader__name .dot { color: var(--accent); animation-delay: 0.55s; }
 @keyframes rise { to { transform: translateY(0); } }
 .preloader__bar { height: 2px; background: var(--line); margin-top: 18px; overflow: hidden; }
 .preloader__bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.2s linear; }
@@ -269,6 +271,13 @@ p { margin: 0 0 1em; }
   position: relative; width: var(--w); height: calc(var(--w) * 1.25); justify-self: center;
 }
 .hero__visual > * { will-change: transform; }
+/* stacking: ring → circle → orbiting chips → photo → badge
+   (chips pass BEHIND the cut-out photo, so they disappear behind the body) */
+.hero__ring   { z-index: 0; }
+.hero__circle { z-index: 1; }
+.orbit        { z-index: 2; }
+.hero__photo  { z-index: 3; pointer-events: none; }
+.hero__badge  { z-index: 4; }
 .hero__circle {
   position: absolute; left: 0; bottom: 0; width: var(--w); height: var(--w); border-radius: 50%;
   background:
@@ -718,7 +727,6 @@ p { margin: 0 0 1em; }
    ========================================================= */
 @media (max-width: 1024px) {
   .nav__links { display: none; }
-  .nav__cta { display: none; }
   .nav__toggle { display: block; }
   .services, .projects { grid-template-columns: repeat(2, 1fr); }
   .skills { grid-template-columns: repeat(3, 1fr); row-gap: 40px; }
@@ -733,7 +741,12 @@ p { margin: 0 0 1em; }
   .hero__lead { margin-inline: auto; }
   .hero__socials, .hero__actions { justify-content: center; }
   .hero__stats { display: grid; width: 100%; max-width: 480px; margin-inline: auto; }
-  .hero__visual { --w: min(360px, 74vw); order: -1; margin-top: 10px; }
+  .hero__visual { --w: min(360px, 74vw); order: -1; margin-top: 10px; margin-bottom: 70px; }
+  /* award badge sits centred below the photo instead of over it */
+  .hero__badge {
+    left: 0; right: 0; top: calc(100% + 56px); width: max-content; margin-inline: auto;
+    animation: none;
+  }
   .scroll-hint { display: none; }
   .about { grid-template-columns: 1fr; }
   .about__media { max-width: 340px; }
@@ -758,7 +771,7 @@ p { margin: 0 0 1em; }
   .contact__form { padding: 22px; }
   .chip { font-size: 0.68rem; padding: 5px 9px; --orbit: calc(var(--r) + 22px); margin: -14px 0 0 -32px; }
   .hero__visual { --w: min(330px, 64vw); }
-  .hero__badge { left: -4%; top: 18%; padding: 9px 12px; }
+  .hero__badge { padding: 9px 12px; }
   .hero__badge i { font-size: 1.3rem; }
   .filter { padding: 8px 14px; font-size: 0.84rem; }
   .about__tag { right: 0; }
